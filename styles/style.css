@@ -9,17 +9,16 @@
 
 .header {
   display: grid;
-  grid-template-rows: repeat(3, 1fr);
+  grid-template-rows: 1fr min-content 1fr;
   min-height: 668px;
   padding: var(--main-padding, 10px);
   color: var(--accent-color);
-  font-family: var(--font);
+  font-family: var(--font, "San Serif", monospace);
   font-size: 18px;
   block-size: 100vh;
 }
 
 .header__theme-menu {
-  position: relative;
   display: grid;
   block-size: 100%;
 }
@@ -34,7 +33,7 @@
 
 .header__theme-menu-button {
   box-sizing: border-box;
-  border: none;
+  border: 1px solid transparent;
   padding: 1.5px 13px;
   font-size: 1.125rem;
   text-transform: lowercase;
@@ -46,20 +45,23 @@
 }
 
 .header__theme-menu-button:hover {
-  border: 1px solid rgba(255, 0, 112, 0.4);
+  border: 1px solid var(--hover-color);
   cursor: pointer;
 }
 
 .header__theme-menu-button:focus {
-  border-block-end: 1px solid var(--accent-color);
   outline: none;
+}
+
+.header__theme-menu-button:focus-visible {
+  border-block-end: 1px solid var(--accent-color);
 }
 
 .header__theme-rec {
   position: absolute;
   display: flex;
   align-items: center;
-  gap: var(--main-gap);
+  gap: var(--main-gap, 10px);
   line-height: 25px;
   inset-block: 10px auto;
   inset-inline: auto 19px;
@@ -103,7 +105,7 @@
 
 .header__theme-title,
 .footer__theme-title {
-  font-family: "IBM Plex Mono";
+  font-family: var(--font, "San Serif", monospace);
   font-weight: bold;
   font-size: 7.25rem;
   text-transform: lowercase;
@@ -136,16 +138,18 @@
   display: flex;
   justify-content: center;
   align-items: center;
+  min-height: 668px;
+  padding: var(--main-padding, 10px);
   block-size: 100vh;
 }
 
 .section {
   display: flex;
   flex-direction: column;
-  gap: calc(var(--main-gap) * 2);
+  gap: calc(var(--main-gap, 10px) * 2);
   padding: var(--main-padding);
   color: var(--main-text-color);
-  font-family: "IBM Plex Mono";
+  font-family: var(--font, "San Serif", monospace);
   font-size: 1.125rem;
   line-height: 130%;
 }
@@ -153,13 +157,13 @@
 .section__annotated-list {
   display: flex;
   flex-direction: column;
-  gap: calc(var(--main-gap) * 2);
+  gap: calc(var(--main-gap, 10px) * 2);
 }
 
 .section__annotated-list-item {
   display: flex;
   flex-direction: column;
-  gap: var(--main-gap);
+  gap: var(--main-gap, 10px);
 }
 
 .section__annotated-link {
