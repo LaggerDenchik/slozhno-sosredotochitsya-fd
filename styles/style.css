@@ -1,5 +1,132 @@
 /* Основные стили проекта. Это стили для темы, которую вы верстаете первой. */
 
 .page {
-  /* сохраните в разметке и стилях класс page у тега body. Он удобен, чтобы составлять селекторы для разных цветовых тем. */
+  padding: var(--main-padding, 10px);
+  background: var(--page-bg-image, url(../images/cover-image-dark.png)) center /
+    auto 100% no-repeat;
+  background-color: var(--bg-color);
+  background-attachment: fixed;
 }
+
+.header {
+  display: grid;
+  grid-template-rows: repeat(3, 1fr);
+  min-height: 668px;
+  color: var(--accent-color);
+  font-family: var(--font);
+  font-size: 18px;
+  block-size: 100vh;
+}
+
+.header__theme-menu {
+  position: relative;
+  display: grid;
+  block-size: 100%;
+}
+
+.header__theme-menu-list {
+  display: grid;
+  grid-template-rows: repeat(3, 1fr);
+  justify-self: flex-end;
+  gap: var(--main-gap, 10px);
+  align-self: center;
+}
+
+.header__theme-menu-button {
+  box-sizing: border-box;
+  border: none;
+  padding: 1.5px 13px;
+  font-size: 1.125rem;
+  text-transform: lowercase;
+  background-color: transparent;
+}
+
+.header__theme-menu-button:hover {
+  border: 1px solid var(--accent-color);
+}
+
+.header__theme-rec {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: var(--main-gap);
+  line-height: 25px;
+  inset-block: 10px auto;
+  inset-inline: auto 19px;
+}
+
+.header__theme-rec::after {
+  content: "";
+  display: block;
+  border-radius: 50%;
+  box-shadow: 0 0 4px 2px var(--accent-color);
+  background-color: var(--accent-color);
+  inline-size: 9px;
+  block-size: 9px;
+}
+
+.decorated-zone {
+  position: relative;
+}
+
+.decorated-zone::after,
+.decorated-zone::before {
+  content: "";
+  position: absolute;
+  inline-size: 25px;
+  block-size: 25px;
+}
+
+.decorated-zone::before {
+  border-inline-end: 1px solid var(--accent-color);
+  border-block-start: 1px solid var(--accent-color);
+  inset-block-start: var(--main-padding, 10px);
+  inset-inline-end: var(--main-padding, 10px);
+}
+
+.decorated-zone::after {
+  border-inline-start: 1px solid var(--accent-color);
+  border-block-end: 1px solid var(--accent-color);
+  inset-block-end: var(--main-padding, 10px);
+  inset-inline-start: var(--main-padding, 10px);
+}
+
+.header__theme-title,
+.footer__theme-title {
+  font-family: "IBM Plex Mono";
+  font-size: 7.25rem;
+  font-weight: bold;
+  text-transform: lowercase;
+  
+}
+
+.title__decoration {
+  color: var(--title-color);
+  line-height: 82.5%;
+  text-shadow: 4px 4px 0px var(--accent-color);
+}
+
+.header__theme-title {
+  justify-self: flex-start;
+}
+
+.header__theme-title-description {
+  font-size: 18px;
+  font-weight: bold;
+  block-size: min-content;
+}
+
+.title__theme-decoration {
+  color: var(--text-color);
+  line-height: 130%;
+  background-color: var(--accent-color);
+}
+
+.footer {
+  display: flex;
+  block-size: 100vh;
+  align-items: center;
+  justify-content: center;
+}
+
+
