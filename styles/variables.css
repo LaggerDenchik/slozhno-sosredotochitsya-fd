@@ -15,5 +15,5 @@
   --main-padding: 10px;
   --main-line-height: 130%;
   --main-font-size: 1.125rem;
-  --font: "IBM Plex mono";
+  --font: "IBM Plex mono", monospace;
 }

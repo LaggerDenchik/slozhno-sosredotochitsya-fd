@@ -17,7 +17,7 @@
   min-height: 668px;
   padding: var(--main-padding, 10px);
   color: var(--decor-color);
-  font-family: var(--font, "San Serif", monospace);
+  font-family: var(--font);
   font-size: var(--main-font-size, 1.125rem);
   block-size: 100dvh;
 }
@@ -46,6 +46,7 @@
 
 .header__theme-menu-button_active {
   border: 1px solid var(--decor-color);
+  pointer-events: none;
 }
 
 .header__theme-menu-button:hover {
@@ -109,7 +110,7 @@
 
 .header__theme-title,
 .footer__theme-title {
-  font-family: var(--font, "San Serif", monospace);
+  font-family: var(--font);
   font-weight: bold;
   font-size: clamp(7.25rem, 7.0115rem + 1.0178vw, 7.5rem);
   text-transform: lowercase;
@@ -146,7 +147,7 @@
   gap: calc(var(--main-gap, 10px) * 2);
   padding: var(--main-padding);
   color: var(--main-text-color);
-  font-family: var(--font, "San Serif", monospace);
+  font-family: var(--font);
   font-size: var(--main-font-size, 1.125rem);
   line-height: var(--main-line-height, 130%);
 }
@@ -183,7 +184,7 @@
 }
 
 .card__link:hover {
-  text-decoration: underline;
+  border-block-end: 1px solid var(--main-text-color);
 }
 
 .card__link:focus {
