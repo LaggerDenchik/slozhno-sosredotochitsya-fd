@@ -19,7 +19,7 @@
   color: var(--decor-color);
   font-family: var(--font, "San Serif", monospace);
   font-size: var(--main-font-size, 1.125rem);
-  block-size: 100vh;
+  block-size: 100dvh;
 }
 
 .header__theme-menu {
@@ -245,7 +245,6 @@
 @media (width >= 768px) {
   /*===========header=========== */
   .header {
-    min-height: 1024px;
     padding: calc(var(--main-padding, 10px) * 2);
     padding-left: 0;
   }
@@ -329,7 +328,6 @@
 
 @media (width >= 1024px) {
   .header {
-    min-height: 768px;
     padding-left: 0;
   }
 
