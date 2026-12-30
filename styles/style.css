@@ -7,6 +7,10 @@
   background-attachment: fixed;
 }
 
+/*=============== 
+    HEADER 
+=================*/
+
 .header {
   display: grid;
   grid-template-rows: 1fr min-content 1fr;
@@ -35,7 +39,7 @@
   box-sizing: border-box;
   border: 1px solid transparent;
   padding: 1.5px 13px;
-  font-size: 1.125rem;
+  font-size: var(--main-font-size, 1.125rem);
   text-transform: lowercase;
   background-color: transparent;
 }
@@ -107,14 +111,8 @@
 .footer__theme-title {
   font-family: var(--font, "San Serif", monospace);
   font-weight: bold;
-  font-size: 7.25rem;
+  font-size: clamp(7.25rem, 7.0115rem + 1.0178vw, 7.5rem);
   text-transform: lowercase;
-}
-
-.title__decoration {
-  color: var(--title-color);
-  line-height: 82.5%;
-  text-shadow: 4px 4px 0px var(--accent-color);
 }
 
 .header__theme-title {
@@ -124,15 +122,100 @@
 .header__theme-title-description {
   align-self: center;
   font-weight: bold;
-  font-size: 18px;
+  font-size: var(--main-font-size, 1.125rem);
   block-size: min-content;
 }
 
-.title__theme-decoration {
+.cover__title {
+  color: var(--title-color);
+  line-height: 82.5%;
+  text-shadow: 4px 4px 0px var(--accent-color);
+}
+
+/*=============== 
+    SECTION 
+=================*/
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--main-gap, 10px) * 3);
+  margin-top: 30px;
+}
+
+.section {
+  display: grid;
+  gap: calc(var(--main-gap, 10px) * 2);
+  padding: var(--main-padding);
+  color: var(--main-text-color);
+  font-family: var(--font, "San Serif", monospace);
+  font-size: var(--main-font-size, 1.125rem);
+  line-height: var(--main-line-height, 130%);
+}
+
+.section__title {
+  color: var(--accent-color);
+  font-size: var(--main-font-size, 1.125rem);
+  line-height: var(--main-line-height, 130%);
+}
+
+.title__decor {
   color: var(--text-color);
-  line-height: 130%;
+  line-height: var(--main-line-height);
   background-color: var(--accent-color);
 }
+
+.section__card-list {
+  display: grid;
+  gap: calc(var(--main-gap, 10px) * 2);
+}
+
+/*=============== 
+    CARD 
+=================*/
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--main-gap);
+}
+
+.card__title {
+  font-style: normal;
+  font-size: var(--main-font-size);
+}
+
+.card__link:hover {
+  text-decoration: underline;
+}
+
+.card__link:focus {
+  border: 1px solid var(--main-text-color);
+  outline: none;
+}
+
+.card__link {
+  text-decoration: none;
+  text-shadow: 2px 2px 0px var(--accent-color);
+}
+
+.how__subheading {
+  font-weight: 400;
+}
+
+/*=============== 
+    gallery 
+=================*/
+
+.gallery {
+  gap: var(--main-gap, 10px);
+}
+
+.gallery__image {
+  width: 100%;
+}
+
+/*=============== 
+    FOOTER 
+=================*/
 
 .footer {
   display: flex;
@@ -143,45 +226,7 @@
   block-size: 100vh;
 }
 
-.section {
-  display: flex;
-  flex-direction: column;
-  gap: calc(var(--main-gap, 10px) * 2);
-  padding: var(--main-padding);
-  color: var(--main-text-color);
-  font-family: var(--font, "San Serif", monospace);
-  font-size: 1.125rem;
-  line-height: 130%;
-}
-
-.section__annotated-list {
-  display: flex;
-  flex-direction: column;
-  gap: calc(var(--main-gap, 10px) * 2);
-}
-
-.section__annotated-list-item {
-  display: flex;
-  flex-direction: column;
-  gap: var(--main-gap, 10px);
-}
-
-.section__annotated-link {
-  text-decoration: none;
-  text-shadow: 2px 2px 0px var(--accent-color);
-}
-
-.section__annotated-link:hover {
-  text-decoration: underline;
-}
-
-.section__annotated-link:focus {
-  border: 1px solid var(--main-text-color);
-  outline: none;
-}
-
-.section__title-decoration {
-  color: var(--accent-color);
-  font-size: 1.125rem;
-  line-height: 130%;
+/* увеличив вес селектора переназначил тень */
+.footer .cover__title {
+  text-shadow: 2px 2px 0px #ff0070;
 }

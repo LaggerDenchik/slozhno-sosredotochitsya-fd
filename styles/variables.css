@@ -12,5 +12,7 @@
   --page-bg-image: url(../images/cover-image-dark.png);
   --main-gap: 10px;
   --main-padding: 10px;
+  --main-line-height: 130%;
+  --main-font-size: 1.125rem;
   --font: "IBM Plex mono";
 }
