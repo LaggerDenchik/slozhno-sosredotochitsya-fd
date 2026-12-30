@@ -16,7 +16,7 @@
   grid-template-rows: 1fr min-content 1fr;
   min-height: 668px;
   padding: var(--main-padding, 10px);
-  color: var(--accent-color);
+  color: var(--decor-color);
   font-family: var(--font, "San Serif", monospace);
   font-size: var(--main-font-size, 1.125rem);
   block-size: 100vh;
@@ -45,7 +45,7 @@
 }
 
 .header__theme-menu-button_active {
-  border: 1px solid var(--accent-color);
+  border: 1px solid var(--decor-color);
 }
 
 .header__theme-menu-button:hover {
@@ -58,12 +58,12 @@
 }
 
 .header__theme-menu-button:focus-visible {
-  border-block-end: 1px solid var(--accent-color);
+  border-block-end: 1px solid var(--decor-color);
 }
 
 .header__theme-rec {
   position: absolute;
-  display: flex;
+  display: var(--rec-display, flex);
   align-items: center;
   gap: var(--main-gap, 10px);
   line-height: 25px;
@@ -94,15 +94,15 @@
 }
 
 .decorated-zone::before {
-  border-inline-end: 1px solid var(--accent-color);
-  border-block-start: 1px solid var(--accent-color);
+  border-inline-end: 1px solid var(--decor-color);
+  border-block-start: 1px solid var(--decor-color);
   inset-block-start: var(--main-padding, 10px);
   inset-inline-end: var(--main-padding, 10px);
 }
 
 .decorated-zone::after {
-  border-inline-start: 1px solid var(--accent-color);
-  border-block-end: 1px solid var(--accent-color);
+  border-inline-start: 1px solid var(--decor-color);
+  border-block-end: 1px solid var(--decor-color);
   inset-block-end: var(--main-padding, 10px);
   inset-inline-start: var(--main-padding, 10px);
 }
@@ -153,7 +153,7 @@
 }
 
 .section__title {
-  color: var(--accent-color);
+  color: var(--decor-color);
   font-size: var(--main-font-size, 1.125rem);
   line-height: var(--main-line-height, 130%);
 }
@@ -199,6 +199,11 @@
 
 .how__subheading {
   font-weight: 400;
+}
+
+.how__content {
+  display: grid;
+  gap: 20px;
 }
 
 /*=============== 
@@ -333,8 +338,8 @@
   .header__theme-menu-list {
     grid-template-columns: repeat(3, 1fr);
     grid-template-rows: auto;
-    align-self: flex-start;
     justify-self: center;
+    align-self: flex-start;
   }
 
   .why,
@@ -348,8 +353,12 @@
     grid-column: 2 / 4;
   }
 
+  .what .section__title {
+    width: auto;
+  }
+
   .what .section__card-list {
-    grid-column: 1 / -1;
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-column: 1 / -1;
   }
 }
